@@ -1,0 +1,21 @@
+# Konfigurasi editor lintas IDE, berlaku untuk seluruh monorepo
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Java dan XML memakai 4 spasi, sesuai konvensi Spring Boot
+[*.{java,xml}]
+indent_style = space
+indent_size = 4
+
+# Frontend memakai 2 spasi
+[*.{ts,tsx,js,jsx,json,css}]
+indent_style = space
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
