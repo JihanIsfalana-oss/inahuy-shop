@@ -1,0 +1,2 @@
+# Normalisasi line ending ke LF di semua file teks
+* text=auto eol=lf
