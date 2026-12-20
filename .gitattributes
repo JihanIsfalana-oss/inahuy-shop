@@ -1,2 +1,5 @@
 # Normalisasi line ending ke LF di semua file teks
 * text=auto eol=lf
+# File batch Windows wajib CRLF agar cmd.exe berjalan
+*.cmd text eol=crlf
+*.bat text eol=crlf
