@@ -1,0 +1,131 @@
+# =============================================================
+# InahuyShop Monorepo: .gitignore
+# Cakupan: Java/Maven, Spring Boot, Next.js, MariaDB, IDE, OS
+# =============================================================
+
+# ---------- Rahasia dan konfigurasi lokal (JANGAN di-commit) ----------
+# File env berisi password dan token, contoh tetap boleh di-commit
+.env
+.env.*
+!.env.example
+# Kunci privat JWT internal, sertifikat, dan keystore
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+keys/
+secrets/
+# Konfigurasi Spring lokal yang berisi password dev
+application-local.properties
+application-local.yml
+application-local.yaml
+*-local.properties
+# Konfigurasi lokal per servis di folder infra
+infra/**/local/
+docker-compose.override.yml
+
+# ---------- Backup dan dump database ----------
+# Dump berisi hash password dan data pelanggan
+backups/
+dumps/
+*.dump
+backup-*.sql
+*-backup.sql
+# Catatan: migrasi Flyway (src/main/resources/db/migration/*.sql) sengaja TIDAK di-ignore
+
+# ---------- Data database lokal ----------
+# Datadir MariaDB ada di luar repository, aturan ini pengaman tambahan
+dbdata/
+infra/**/data/
+ib_logfile*
+ibdata*
+ibtmp*
+aria_log*
+*.err
+*.pid
+
+# ---------- Java / Maven / Spring Boot ----------
+target/
+*.class
+*.jar
+# Maven Wrapper tetap di-track agar build reproducible
+!.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
+hs_err_pid*
+replay_pid*
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+release.properties
+dependency-reduced-pom.xml
+.flattened-pom.xml
+
+# ---------- IDE ----------
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/*
+!.vscode/extensions.json
+.settings/
+.project
+.classpath
+.factorypath
+.apt_generated
+.springBeans
+.sts4-cache
+
+# ---------- Next.js / Node / Frontend ----------
+node_modules/
+.pnp
+.pnp.js
+.pnp.loader.mjs
+.next/
+out/
+build/
+.turbo/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+.npm/
+.pnpm-store/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+# Lockfile TIDAK di-ignore: package-lock.json, pnpm-lock.yaml, yarn.lock harus di-commit
+
+# ---------- Test dan coverage ----------
+coverage/
+*.lcov
+.nyc_output/
+jacoco/
+playwright-report/
+test-results/
+
+# ---------- Postman ----------
+# Koleksi tetap di-commit, environment lokal yang berisi token tidak
+postman/*.local.json
+
+# ---------- Log dan file sementara ----------
+*.log
+logs/
+*.tmp
+*.bak
+*.swp
+*~
+
+# ---------- macOS ----------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+# ---------- Windows ----------
+Thumbs.db
+desktop.ini
